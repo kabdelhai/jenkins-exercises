@@ -2,6 +2,10 @@ pipeline {
 
     agent any
 
+    tools {
+        nodejs "node"
+    }
+
     stages {
         stage('Increment Stage') {
             steps {
