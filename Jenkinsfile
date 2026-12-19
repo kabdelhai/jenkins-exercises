@@ -33,7 +33,7 @@ pipeline {
 
         stage('Build and Push Image') {
             steps {
-                withCredentials([usernamePassword(credentialsId:'docker-hub-repo',usernameVariable: 'USER', passwordVariable: 'PASS')]) {
+                withCredentials([usernamePassword(credentialsId:'DockerHub-Credentials',usernameVariable: 'USER', passwordVariable: 'PASS')]) {
                  sh "docker build -t kabdelhai/jenkins-exercise:${env.IMAGE_VERSION} ."
                  sh 'echo $PASS | docker login -u $USER --password-stdin'
                  sh "docker push kabdelhai/jenkins-exercise:${env.IMAGE_VERSION}"
