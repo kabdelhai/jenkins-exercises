@@ -1,17 +1,25 @@
-#### This project is for the DevOps bootcamp exercise for
+# Jenkins pipeline for a Node.js app
 
-#### "Build Automation with Jenkins"
+This is my work for the Jenkins module of the TechWorld with Nana DevOps bootcamp. The Node.js app comes from the course. I wrote the Dockerfile, the Jenkinsfile and the shared library.
 
-##### Test
-The project uses jest library for tests. (see "test" script in package.json)
-There is 1 test (server.test.js) in the project that checks whether the main index.html file exists in the project. 
+On each build, the pipeline:
 
-To run the nodejs test:
+1. bumps the app version
+2. runs the tests, and stops if they fail
+3. builds a Docker image and pushes it to Docker Hub
+4. commits the new version back to this repo
 
-    npm run test
+I first wrote everything in one Jenkinsfile, then moved the steps to a shared library so other projects can use them: [jenkins-shared-library](https://github.com/kabdelhai/jenkins-shared-library)
 
-Make sure to download jest library before running test, otherwise jest command defined in package.json won't be found.
+## Run the app
 
-    npm install
+```bash
+docker build -t jenkins-exercise .
+docker run -d -p 3000:3000 jenkins-exercise
+```
 
-In order to see failing test, remove index.html or rename it and run tests.
+Open http://localhost:3000
+
+## Notes
+
+- Jenkins pushes commits to this repo, so run `git pull --rebase` before pushing your own changes.
